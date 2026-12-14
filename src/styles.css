@@ -1,18 +1,14 @@
-/*  StudyFinder, estilos compartilhados por todas as telas  */
+/* ===== StudyFinder — estilos compartilhados por todas as telas ===== */
 
-:root{
-  --ink: #1E2E27;        --ink-soft: #566058;
-  --paper: #F1EEE2;      --card: #FDFCF8;       --line: #DCD6C4;
-  --teal: #2C6E6B;       --teal-deep: #1E4E4C;  --teal-bg: #DCEBEA;
-  --coral: #E4572E;      --lavanda: #7E72C9;    --mostarda: #C9971F;
-}
-
+/* Camada "components": as classes do Tailwind (camada "utilities") sempre vencem estas regras */
+@layer components {
+/* ---------- Base ---------- */
 *{ box-sizing: border-box; }
 
 body{
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.5;
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -23,6 +19,7 @@ a{ color: inherit; text-decoration: none; }
 button, input, select, textarea{ font-family: inherit; }
 button{ border: none; cursor: pointer; }
 
+/* ---------- Estrutura da página ---------- */
 .app{ max-width: 1080px; margin: 0 auto; }
 main{ padding: 12px 20px 100px; }
 
@@ -35,8 +32,9 @@ main{ padding: 12px 20px 100px; }
 .page-head{ gap: 14px; }
 
 .brand{ font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
-.brand span{ color: var(--coral); }
+.brand span{ color: var(--color-coral); }
 
+/* círculos: avatar do usuário e botão de voltar */
 .avatar, .back-link{
   display: grid;
   place-items: center;
@@ -45,15 +43,15 @@ main{ padding: 12px 20px 100px; }
 }
 .avatar{
   width: 42px; height: 42px;
-  background: var(--teal);
-  color: var(--card);
+  background: var(--color-teal);
+  color: var(--color-card);
   font-weight: 600;
   font-size: 15px;
 }
 .back-link{
   width: 36px; height: 36px;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
   font-size: 16px;
 }
 
@@ -67,9 +65,10 @@ main{ padding: 12px 20px 100px; }
 }
 .section-title h2{ font-size: 17px; }
 
+/* ---------- Cards (grupo, sessão, resultado, faixa do grupo, formulário) ---------- */
 .group-card, .session-row, .session-card, .result-card, .group-banner, .form-card{
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
   border-radius: 10px;
 }
 .group-card, .session-row, .session-card, .result-card, .group-banner{
@@ -82,27 +81,22 @@ main{ padding: 12px 20px 100px; }
 .group-banner{ padding: 18px 20px; gap: 14px; }
 .group-banner, .form-card{ border-radius: 12px; }
 
-.groups, .sessions, .results, .agenda{ display: flex; flex-direction: column; gap: 12px; }
-.sessions{ gap: 10px; }
-
+/* barra lateral colorida: uma cor por matéria */
 .tag-bar{ width: 5px; align-self: stretch; border-radius: 3px; flex-shrink: 0; }
-.tag-bar.coral{ background: var(--coral); }
-.tag-bar.teal{ background: var(--teal); }
-.tag-bar.lavanda{ background: var(--lavanda); }
-.tag-bar.mostarda{ background: var(--mostarda); }
 
 .group-info, .session-body{ flex: 1; min-width: 0; }
 .group-info h3{ font-size: 16px; }
 .session-body h3{ font-size: 15px; }
 .group-meta{ text-align: right; flex-shrink: 0; }
 
+/* textos pequenos em cinza */
 .page-head .sub, .section-title .hint, .group-banner .count, .session-body .meta,
-.group-info .materia, .cancel-link, .sheet p.lead{
+.group-info .materia{
   font-size: 13px;
-  color: var(--ink-soft);
+  color: var(--color-ink-soft);
 }
-.group-meta .members, .result-card .prof, .session-row .info span{ font-size: 12px; color: var(--ink-soft); }
-.group-meta .next, .result-card .stats{ font-size: 12px; font-weight: 500; color: var(--teal-deep); }
+.group-meta .members, .result-card .prof, .session-row .info span{ font-size: 12px; color: var(--color-ink-soft); }
+.group-meta .next, .result-card .stats{ font-size: 12px; font-weight: 500; color: var(--color-teal-deep); }
 
 .page-head .sub, .result-card .prof{ margin-top: 2px; }
 .group-info .materia{ margin-top: 3px; }
@@ -110,37 +104,40 @@ main{ padding: 12px 20px 100px; }
 .result-card .stats{ margin-top: 8px; }
 .group-banner .count{ margin-left: auto; white-space: nowrap; }
 
-.session-row .dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+/* linha de sessão (dashboard) */
+.session-row .dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--color-teal); flex-shrink: 0; }
 .session-row .info{ flex: 1; font-size: 14px; }
 .session-row .info strong{ display: block; }
 
+/* itens de agenda (tela do grupo) */
 .session-date{ width: 54px; text-align: center; flex-shrink: 0; }
-.session-date .dow{ font-size: 11px; color: var(--ink-soft); text-transform: uppercase; }
+.session-date .dow{ font-size: 11px; color: var(--color-ink-soft); text-transform: uppercase; }
 .session-date .day{ font-size: 22px; font-weight: 600; }
 .session-action{ flex-shrink: 0; }
 
+/* ---------- Botões e atalhos tracejados ---------- */
 .primary-btn{
   display: block;
   width: 100%;
   margin-top: 6px;
   padding: 13px;
   border-radius: 8px;
-  background: var(--teal);
-  color: var(--card);
+  background: var(--color-teal);
+  color: var(--color-card);
   font-size: 15px;
   font-weight: 600;
   text-align: center;
 }
 
 .btn-join, .btn-joined{ padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; }
-.btn-join{ background: var(--teal); color: var(--card); }
-.btn-joined{ background: var(--teal-bg); color: var(--teal-deep); }
+.btn-join{ background: var(--color-teal); color: var(--color-card); }
+.btn-joined{ background: var(--color-teal-bg); color: var(--color-teal-deep); }
 
 .add-group, .new-session-card{
   display: block;
-  border: 1px dashed var(--line);
+  border: 1px dashed var(--color-line);
   border-radius: 10px;
-  color: var(--ink-soft);
+  color: var(--color-ink-soft);
   font-size: 14px;
   text-align: center;
   cursor: pointer;
@@ -148,68 +145,38 @@ main{ padding: 12px 20px 100px; }
 .add-group{ padding: 16px 18px; }
 .new-session-card{ padding: 18px; }
 
-.cancel-link{ display: block; margin-top: 14px; text-align: center; }
-
+/* hover (mouse) e focus-visible (teclado) */
 .primary-btn:is(:hover, :focus-visible), .btn-join:is(:hover, :focus-visible), a.avatar:is(:hover, :focus-visible){
-  background: var(--teal-deep);
+  background: var(--color-teal-deep);
 }
 .group-card:is(:hover, :focus-visible), .back-link:is(:hover, :focus-visible), .add-group:is(:hover, :focus-visible),
 .new-session-card:is(:hover, :focus-visible), .search-link:is(:hover, :focus-visible){
-  border-color: var(--teal);
+  border-color: var(--color-teal);
 }
 .back-link:is(:hover, :focus-visible), .add-group:is(:hover, :focus-visible), .new-session-card:is(:hover, :focus-visible){
-  color: var(--teal-deep);
+  color: var(--color-teal-deep);
 }
 
+/* ---------- Formulários ---------- */
 .form-card{ max-width: 480px; padding: 24px; }
-.form-card.centered{ margin: 0 auto; }
-
-.welcome{ max-width: 480px; margin: 8px auto 20px; }
-.welcome h1{ font-size: 26px; }
-.welcome p{ margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
-
 .field{ margin-bottom: 16px; }
 .field label{ display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; }
-.field .opt{ font-weight: 400; color: var(--ink-soft); }
+.field .opt{ font-weight: 400; color: var(--color-ink-soft); }
 .field :is(input, select, textarea){
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-size: 14px;
 }
 .field :is(input, select, textarea):focus-visible, .search-box input:focus-visible{
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--color-teal);
   outline-offset: 1px;
 }
 
-.modal-toggle{ display: none; }
-
-.overlay{
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  align-items: flex-end;
-  justify-content: center;
-  background: rgba(30, 46, 39, 0.55);
-}
-.modal-toggle:checked ~ .overlay{ display: flex; }
-
-.sheet{
-  width: 100%;
-  max-width: 480px;
-  padding: 22px 22px calc(22px + env(safe-area-inset-bottom, 0px));
-  border-radius: 18px 18px 0 0;
-  background: var(--card);
-}
-.sheet-head{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.sheet-head h2{ font-size: 19px; }
-.sheet p.lead{ margin: 4px 0 18px; }
-.close-btn{ font-size: 14px; color: var(--ink-soft); cursor: pointer; }
-
+/* ---------- Busca e filtros ---------- */
 .search-box{ position: relative; display: block; }
 
 .search-box svg{
@@ -219,7 +186,7 @@ main{ padding: 12px 20px 100px; }
   transform: translateY(-50%);
   width: 18px; height: 18px;
   fill: none;
-  stroke: var(--ink-soft);
+  stroke: var(--color-ink-soft);
   stroke-width: 2;
   stroke-linecap: round;
   pointer-events: none;
@@ -228,13 +195,13 @@ main{ padding: 12px 20px 100px; }
 .search-box input, .search-link{
   width: 100%;
   padding: 13px 16px 13px 42px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: var(--card);
-  color: var(--ink);
+  background: var(--color-card);
+  color: var(--color-ink);
   font-size: 14px;
 }
-.search-link{ display: block; color: var(--ink-soft); }
+.search-link{ display: block; color: var(--color-ink-soft); }
 
 .chips{ display: flex; gap: 8px; padding: 14px 0 4px; overflow-x: auto; scrollbar-width: none; }
 .chips::-webkit-scrollbar{ display: none; }
@@ -242,32 +209,18 @@ main{ padding: 12px 20px 100px; }
 .chip{
   flex-shrink: 0;
   padding: 7px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: var(--card);
-  color: var(--ink);
+  background: var(--color-card);
+  color: var(--color-ink);
   font-size: 13px;
   font-weight: 500;
 }
-.chip.active{ background: var(--ink); color: var(--card); border-color: var(--ink); }
+.chip.active{ background: var(--color-ink); color: var(--color-card); border-color: var(--color-ink); }
 
+/* ---------- Responsivo (R3): celular → tablet → desktop ---------- */
 @media (min-width: 720px){
   .topbar, .page-head{ padding-left: 32px; padding-right: 32px; }
   main{ padding: 12px 32px 60px; }
-
-  .groups, .sessions, .results, .agenda{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-  .sessions{ gap: 12px; }
-  .add-group, .new-session-card{ grid-column: span 2; }
-
-  .overlay{ align-items: center; }
-  .sheet{ max-width: 420px; padding: 28px; border-radius: 16px; }
 }
-
-@media (min-width: 1000px){
-  .groups, .results{ grid-template-columns: repeat(3, 1fr); }
-  .add-group{ grid-column: span 1; }
 }

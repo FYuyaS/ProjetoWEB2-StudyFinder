@@ -2,26 +2,38 @@
 
 Aplicativo web para ajudar estudantes a encontrar e organizar grupos de estudo.
 
-## AA1
+## AA2
 
-Telas desenhadas, sem lógica:
+Telas da AA1 em React, com rotas e lógica funcionando. Dados na memória do app (voltam ao início com F5).
 
+src/pages/Home.jsx - Início: meus grupos e próximas sessões
 
-cadastro.html - Cadastro (nome, curso, ano de ingresso) 
+src/pages/BuscaGrupos.jsx - Busca por texto e matéria; Participar
 
-index.html - Dashboard com os grupos do usuário 
+src/pages/CriarGrupo.jsx - Criação de grupo (matéria e professor)
 
-busca-grupos.html - Busca de grupos de estudo 
+src/pages/Grupo.jsx - Grupo, agenda, confirmar presença
 
-criar-grupo.html - Criação de grupo (matéria e professor) 
+src/pages/Cadastro.jsx - Perfil (nome, curso, ano de ingresso)
 
-grupo.html - Grupo e agenda de sessões 
+src/pages/NaoEncontrada.jsx - Endereço inexistente
 
-styles.css - Estilos compartilhados (identidade visual e responsividade) 
+src/components/ - Layout, Topo, Pagina, Campo, NovaSessao
+
+src/App.jsx - Estado compartilhado e tabela de rotas
+
+src/styles.css - Estilos compartilhados (identidade visual e responsividade)
+
+src/index.css - Tailwind: paleta e breakpoints
 
 ## Como testar
 
-Abra `index.html` com um navegador web.
+Precisa do Node.js. Na pasta do projeto:
+
+npm install
+npm run dev
+
+Abre em http://localhost:5173
 
 ## Integrantes
 

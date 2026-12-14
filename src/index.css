@@ -1,0 +1,22 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles.css";
+
+@theme static {
+  --color-ink: #1E2E27;
+  --color-ink-soft: #566058;
+  --color-paper: #F1EEE2;
+  --color-card: #FDFCF8;
+  --color-line: #DCD6C4;
+  --color-teal: #2C6E6B;
+  --color-teal-deep: #1E4E4C;
+  --color-teal-bg: #DCEBEA;
+  --color-coral: #E4572E;
+  --color-lavanda: #7E72C9;
+  --color-mostarda: #C9971F;
+  --color-erro: #B3391A;
+
+  --breakpoint-md: 45rem;
+  --breakpoint-lg: 62.5rem;
+}
